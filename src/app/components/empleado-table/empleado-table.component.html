@@ -1,0 +1,32 @@
+<div class="tabla-card">
+  <table class="tabla-empleados">
+    <thead>
+      <tr>
+        <th>Núm</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfono</th>
+        <th>Fecha Nacimiento</th>
+        <th>Sexo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of empleados">
+        <td>{{ emp.numEmpleado }}</td>
+        <td>{{ emp.nombre }}</td>
+        <td>{{ emp.correo }}</td>
+        <td>{{ emp.telefono }}</td>
+        <td>{{ emp.fechaNacimiento }}</td>
+        <td>{{ emp.sexo }}</td>
+        <td class="acciones">
+          <a class="link-editar" (click)="onEditar(emp)">Editar</a>
+          <a class="link-eliminar" (click)="onEliminar(emp.numEmpleado)">Eliminar</a>
+        </td>
+      </tr>
+      <tr *ngIf="empleados.length === 0">
+        <td colspan="7" class="sin-datos">No hay empleados registrados</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

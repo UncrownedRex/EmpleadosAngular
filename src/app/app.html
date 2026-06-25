@@ -1,0 +1,16 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+  </header>
+
+  <main class="app-main">
+    <app-empleado-form
+      [empleadoEditar]="empleadoSeleccionado"
+      (formularioCancelado)="onFormularioCancelado()"
+    ></app-empleado-form>
+
+    <app-empleado-table
+      (editarEmpleado)="onEditarEmpleado($event)"
+    ></app-empleado-table>
+  </main>
+</div>

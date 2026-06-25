@@ -1,0 +1,76 @@
+<div class="registro-card">
+  <h2 class="registro-titulo">{{ modoEdicion ? 'Editar Empleado' : 'Registro' }}</h2>
+
+  <form (ngSubmit)="guardar()" #empleadoForm="ngForm">
+
+    <div class="form-group" *ngIf="modoEdicion">
+      <label>Núm. Empleado:</label>
+      <input type="text" [value]="empleado.numEmpleado" disabled />
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">Nombre:</label>
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        [(ngModel)]="empleado.nombre"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="correo">Correo:</label>
+      <input
+        type="email"
+        id="correo"
+        name="correo"
+        [(ngModel)]="empleado.correo"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="telefono">Teléfono:</label>
+      <input
+        type="tel"
+        id="telefono"
+        name="telefono"
+        [(ngModel)]="empleado.telefono"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+      <input
+        type="date"
+        id="fechaNacimiento"
+        name="fechaNacimiento"
+        [(ngModel)]="empleado.fechaNacimiento"
+      />
+    </div>
+
+    <div class="form-group sexo-group">
+      <label>Sexo:</label>
+      <div class="radio-opciones">
+        <label class="radio-label">
+          <input type="radio" name="sexo" value="Masculino" [(ngModel)]="empleado.sexo" />
+          Masculino
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="sexo" value="Femenino" [(ngModel)]="empleado.sexo" />
+          Femenino
+        </label>
+      </div>
+    </div>
+
+    <div class="form-acciones">
+      <button type="button" class="btn-cancelar" *ngIf="modoEdicion" (click)="cancelar()">
+        Cancelar
+      </button>
+      <button type="submit" class="btn-agregar">
+        {{ modoEdicion ? 'Guardar' : 'Agregar' }}
+      </button>
+    </div>
+  </form>
+</div>

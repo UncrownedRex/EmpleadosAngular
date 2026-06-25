@@ -1,0 +1,60 @@
+.tabla-card {
+  border: 1px solid #cfd4da;
+  border-radius: 6px;
+  overflow-x: auto;
+  background-color: #fff;
+}
+
+.tabla-empleados {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.tabla-empleados th {
+  text-align: left;
+  background-color: #f4f6f8;
+  color: #333;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #cfd4da;
+  white-space: nowrap;
+}
+
+.tabla-empleados td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid #e6e9ec;
+  color: #444;
+}
+
+.tabla-empleados tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.8rem;
+  white-space: nowrap;
+}
+
+.link-editar,
+.link-eliminar {
+  color: #3b7dd8;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+
+.link-eliminar {
+  color: #d9534f;
+}
+
+.link-editar:hover,
+.link-eliminar:hover {
+  opacity: 0.75;
+}
+
+.sin-datos {
+  text-align: center;
+  color: #888;
+  padding: 1rem;
+}
